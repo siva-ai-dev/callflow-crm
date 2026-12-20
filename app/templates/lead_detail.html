@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Lead · {{ app_name }}{% endblock %}
+{% block content %}
+<a href="/leads" class="small">← Back to leads</a>
+<div class="page-head">
+  <h1 id="lead-name">Lead</h1>
+  <div class="actions">
+    <select id="status-select" class="status-select" aria-label="Lead status">
+      <option>new</option><option>contacted</option><option>qualified</option>
+      <option>proposal</option><option>won</option><option>lost</option>
+    </select>
+    <button class="btn btn-danger" id="delete-lead">Delete</button>
+  </div>
+</div>
+
+<section class="grid-2">
+  <div class="card">
+    <h2>Details</h2>
+    <form id="edit-form" class="form">
+      <div class="grid-2 tight">
+        <label>Name <input name="name" required maxlength="120"></label>
+        <label>Phone <input name="phone" required></label>
+        <label>Email <input type="email" name="email"></label>
+        <label>Company <input name="company"></label>
+        <label>Source
+          <select name="source">
+            <option value="website">Website</option><option value="referral">Referral</option>
+            <option value="cold_call">Cold call</option><option value="campaign">Campaign</option>
+            <option value="social">Social</option><option value="other">Other</option>
+          </select>
+        </label>
+        <label class="admin-only hidden">Owner <select name="owner_id" id="owner-select"></select></label>
+      </div>
+      <label>Notes <textarea name="notes" rows="3"></textarea></label>
+      <p class="muted small" id="meta"></p>
+      <button class="btn btn-primary" type="submit">Save changes</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Log a call</h2>
+    <form id="call-form" class="form">
+      <div class="grid-2 tight">
+        <label>Direction
+          <select name="direction"><option value="outbound">Outbound</option><option value="inbound">Inbound</option></select>
+        </label>
+        <label>Outcome
+          <select name="outcome">
+            <option value="connected">Connected</option><option value="no_answer">No answer</option>
+            <option value="voicemail">Voicemail</option><option value="busy">Busy</option>
+            <option value="callback_requested">Callback requested</option>
+            <option value="wrong_number">Wrong number</option>
+          </select>
+        </label>
+        <label>Duration (minutes) <input type="number" name="minutes" min="0" max="1440" step="0.5" value="0"></label>
+        <label>When <input type="datetime-local" name="called_at"></label>
+      </div>
+      <label>Notes <textarea name="notes" rows="2"></textarea></label>
+      <button class="btn btn-primary" type="submit">Log call</button>
+    </form>
+
+    <h2 class="mt">Schedule follow-up</h2>
+    <form id="followup-form" class="form">
+      <div class="grid-2 tight">
+        <label>Due <input type="datetime-local" name="due_at" required></label>
+        <label>Note <input name="note" required maxlength="500" placeholder="Send pricing proposal"></label>
+      </div>
+      <button class="btn btn-primary" type="submit">Add follow-up</button>
+    </form>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <h2>Call history</h2>
+    <ul class="list" id="call-list"></ul>
+  </div>
+  <div class="card">
+    <h2>Follow-ups</h2>
+    <ul class="list" id="followup-list"></ul>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>const LEAD_ID = {{ lead_id }};</script>
+<script src="/static/js/lead_detail.js"></script>
+{% endblock %}

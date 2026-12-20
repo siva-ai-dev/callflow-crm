@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · {{ app_name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Dashboard</h1>
+  <a class="btn btn-primary" href="/leads?new=1">+ New lead</a>
+</div>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="grid-2">
+  <div class="card">
+    <h2>Calls in the last 7 days</h2>
+    <canvas id="calls-chart" height="220"></canvas>
+  </div>
+  <div class="card">
+    <h2>Pipeline by status</h2>
+    <canvas id="status-chart" height="220"></canvas>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <h2>Follow-ups due</h2>
+    <ul class="list" id="due-list"><li class="muted">Loading…</li></ul>
+    <a href="/followups" class="small">View all follow-ups →</a>
+  </div>
+  <div class="card">
+    <h2>Recent calls</h2>
+    <ul class="list" id="recent-calls"><li class="muted">Loading…</li></ul>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

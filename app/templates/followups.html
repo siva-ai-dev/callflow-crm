@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Follow-ups · {{ app_name }}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Follow-ups</h1></div>
+<div class="tabs" id="tabs">
+  <button class="tab active" data-state="pending">Pending</button>
+  <button class="tab" data-state="overdue">Overdue</button>
+  <button class="tab" data-state="today">Due today</button>
+  <button class="tab" data-state="completed">Completed</button>
+</div>
+<div class="card">
+  <ul class="list" id="followup-list"><li class="muted">Loading…</li></ul>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/followups.js"></script>{% endblock %}

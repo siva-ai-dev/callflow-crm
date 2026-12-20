@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Leads · {{ app_name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Leads</h1>
+  <div class="actions">
+    <button class="btn btn-ghost" id="export-btn">⬇ Export CSV</button>
+    <button class="btn btn-primary" id="new-lead-btn">+ New lead</button>
+  </div>
+</div>
+
+<form class="filters card" id="filters">
+  <input type="search" name="search" placeholder="Search name, phone, email, company">
+  <select name="status">
+    <option value="">All statuses</option>
+    <option>new</option><option>contacted</option><option>qualified</option>
+    <option>proposal</option><option>won</option><option>lost</option>
+  </select>
+  <select name="source">
+    <option value="">All sources</option>
+    <option value="website">Website</option><option value="referral">Referral</option>
+    <option value="cold_call">Cold call</option><option value="campaign">Campaign</option>
+    <option value="social">Social</option><option value="other">Other</option>
+  </select>
+  <select name="sort">
+    <option value="newest">Newest first</option><option value="updated">Recently updated</option>
+    <option value="oldest">Oldest first</option><option value="name">Name A–Z</option>
+  </select>
+</form>
+
+<div class="card table-wrap">
+  <table>
+    <thead><tr>
+      <th>Name</th><th>Phone</th><th>Company</th><th>Status</th><th>Source</th>
+      <th>Owner</th><th>Calls</th><th>Last call</th><th>Follow-ups</th>
+    </tr></thead>
+    <tbody id="lead-rows"><tr><td colspan="9" class="muted">Loading…</td></tr></tbody>
+  </table>
+  <div class="pager">
+    <button class="btn btn-ghost" id="prev">← Prev</button>
+    <span id="page-info" class="muted"></span>
+    <button class="btn btn-ghost" id="next">Next →</button>
+  </div>
+</div>
+
+<dialog id="lead-dialog" class="card">
+  <form id="lead-form" class="form" method="dialog">
+    <h2>New lead</h2>
+    <div class="grid-2 tight">
+      <label>Name* <input name="name" required maxlength="120"></label>
+      <label>Phone* <input name="phone" required placeholder="+91 98765 43210"></label>
+      <label>Email <input type="email" name="email"></label>
+      <label>Company <input name="company" maxlength="120"></label>
+      <label>Source
+        <select name="source">
+          <option value="website">Website</option><option value="referral">Referral</option>
+          <option value="cold_call">Cold call</option><option value="campaign">Campaign</option>
+          <option value="social">Social</option><option value="other">Other</option>
+        </select>
+      </label>
+      <label class="admin-only hidden">Assign to <select name="owner_id" id="owner-select"></select></label>
+    </div>
+    <label>Notes <textarea name="notes" rows="3"></textarea></label>
+    <p class="error" id="lead-error"></p>
+    <div class="actions">
+      <button class="btn btn-ghost" type="button" id="cancel-lead">Cancel</button>
+      <button class="btn btn-primary" type="submit">Save lead</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="/static/js/leads.js"></script>{% endblock %}

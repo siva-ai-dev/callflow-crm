@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Sign up · {{ app_name }}{% endblock %}
+{% block content %}
+<div class="auth-card card">
+  <h1>Create account</h1>
+  <p class="muted">The first account becomes the admin. Later accounts are agents.</p>
+  <form id="register-form" class="form">
+    <label>Full name <input name="full_name" required minlength="2" maxlength="120"></label>
+    <label>Email <input type="email" name="email" required></label>
+    <label>Password <input type="password" name="password" required minlength="8" maxlength="72"></label>
+    <p class="error" id="error"></p>
+    <button class="btn btn-primary" type="submit">Create account</button>
+  </form>
+  <p class="muted small">Already registered? <a href="/login">Log in</a></p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/auth.js"></script>{% endblock %}
